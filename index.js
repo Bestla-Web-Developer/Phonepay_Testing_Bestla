@@ -23,7 +23,7 @@ app.post("/auth/token", async (req, res) => {
     }).toString();
 
     const response = await axios.post(
-      "https://api-preprod.phonepe.com/apis/pg-sandbox/v1/oauth/token",
+      "https://api.phonepe.com/apis/identity-manager/v1/oauth/token",
       payload,
       { headers: { "Content-Type": "application/x-www-form-urlencoded" } }
     );
@@ -56,7 +56,7 @@ app.post("/payment/create", async (req, res) => {
     }
 
     const tokenResp = await axios.post(
-      "https://api-preprod.phonepe.com/apis/pg-sandbox/v1/oauth/token",
+      "https://api.phonepe.com/apis/identity-manager/v1/oauth/token",
       new URLSearchParams({
         client_id: process.env.CLIENT_ID,
         client_version: process.env.CLIENT_VERSION,
@@ -88,7 +88,7 @@ app.post("/payment/create", async (req, res) => {
     };
 
     const paymentResponse = await axios.post(
-      "https://api-preprod.phonepe.com/apis/pg-sandbox/checkout/v2/pay",
+      "https://api.phonepe.com/apis/pg/checkout/v2/pay",
       paymentPayload,
       {
         headers: {
@@ -129,7 +129,7 @@ app.get("/payment/status/:merchantOrderId", async (req, res) => {
 
     // 1️⃣ Get OAuth Token
     const tokenResponse = await axios.post(
-      "https://api-preprod.phonepe.com/apis/pg-sandbox/v1/oauth/token",
+      "https://api.phonepe.com/apis/identity-manager/v1/oauth/token",
       new URLSearchParams({
         client_id: process.env.CLIENT_ID,
         client_version: process.env.CLIENT_VERSION,
@@ -154,7 +154,7 @@ app.get("/payment/status/:merchantOrderId", async (req, res) => {
 
     // 2️⃣ Call Order Status API
     const statusResponse = await axios.get(
-      `https://api-preprod.phonepe.com/apis/pg-sandbox/checkout/v2/order/${merchantOrderId}/status`,
+      `https://api.phonepe.com/apis/pg/checkout/v2/order/${merchantOrderId}/status`,
       {
         headers: {
           Authorization: `O-Bearer ${accessToken}`,
